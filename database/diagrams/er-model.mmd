@@ -1,0 +1,18 @@
+erDiagram
+  USERS }o--o{ ROLES : assigned
+  ROLES ||--o{ USER_ROLES : grants
+  USERS ||--o{ USER_ROLES : has
+  USERS ||--o{ AUDIT_LOGS : creates
+  CATEGORIES ||--o{ PRODUCTS : groups
+  SUPPLIERS ||--o{ PURCHASE_ORDERS : receives
+  CUSTOMERS ||--o{ SALES_ORDERS : places
+  PURCHASE_ORDERS ||--|{ PURCHASE_ORDER_ITEMS : contains
+  SALES_ORDERS ||--|{ SALES_ORDER_ITEMS : contains
+  PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : ordered
+  PRODUCTS ||--o{ SALES_ORDER_ITEMS : sold
+  PRODUCTS ||--|| INVENTORY : tracks
+  PRODUCTS ||--o{ STOCK_MOVEMENTS : records
+  SALES_ORDERS ||--o| INVOICES : billed
+  INVOICES ||--|{ INVOICE_ITEMS : contains
+  PRODUCTS ||--o{ INVOICE_ITEMS : billed
+  USERS ||--o{ NOTIFICATIONS : receives
